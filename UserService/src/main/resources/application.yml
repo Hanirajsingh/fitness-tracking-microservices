@@ -3,7 +3,7 @@ server:
 
 spring:
     application:
-      name: userservice
+      name: USER-SERVICE
 
     datasource:
       url: ${DB_URL}
@@ -15,3 +15,11 @@ spring:
           show-sql: true
           ddl-auto: update
           database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

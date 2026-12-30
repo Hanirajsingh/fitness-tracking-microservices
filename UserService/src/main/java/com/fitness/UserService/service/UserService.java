@@ -6,6 +6,7 @@ import com.fitness.UserService.model.User;
 import com.fitness.UserService.repository.UserRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -74,8 +75,10 @@ public class UserService {
 
     }
 
-
-            }
+    public  Boolean existByUserId(String userId) {
+        return userRepository.existsById(userId);
+    }
+}
 
 
 
