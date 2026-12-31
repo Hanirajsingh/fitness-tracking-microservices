@@ -6,15 +6,19 @@ import com.fitness.UserService.model.User;
 import com.fitness.UserService.repository.UserRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 
 
 @Service
+@Slf4j
 public class UserService {
-
 
 
     private final UserRepository userRepository;
@@ -76,6 +80,7 @@ public class UserService {
     }
 
     public  Boolean existByUserId(String userId) {
+        log.info("Calling User Validation APi for userId: {}", userId);
         return userRepository.existsById(userId);
     }
 }

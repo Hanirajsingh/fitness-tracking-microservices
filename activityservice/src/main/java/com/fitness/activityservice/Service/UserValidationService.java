@@ -1,6 +1,7 @@
 package com.fitness.activityservice.Service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
@@ -10,11 +11,14 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class UserValidationService {
 
     public final WebClient userServiceWebClient;
 
     public boolean validateUser(String userId) {
+
+        log.info("Calling User Validation API for userId: {}", userId);
 
         try {
             return Boolean.TRUE.equals(userServiceWebClient.get()
