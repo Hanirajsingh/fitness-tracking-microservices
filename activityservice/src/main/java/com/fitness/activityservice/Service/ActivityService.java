@@ -7,7 +7,10 @@ import com.fitness.activityservice.model.Activity;
 
 import lombok.RequiredArgsConstructor;
 
+import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,9 +18,17 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ActivityService {
     private final ActivityRepository activityRepository;
     private final UserValidationService userValidationService;
+    private final RabbitTemplate rabbitTemplate;
+
+    @Value("${rabbitmq.exchange.name}")
+    private String exchange;
+
+    @Value("${rabbitmq.routing.key}")
+    private String routingkey;
 
     public  ActivityResponse trackActivity(ActivityRequest request) {
 
@@ -43,6 +54,16 @@ public class ActivityService {
         System.out.println("4. saving activity to mongodb...");
         Activity savedActivity = activityRepository.save(activity);
         System.out.println("5. Activity saved successfully!....");
+
+        //publish to rabbitmq for AI processing
+
+        try{
+              rabbitTemplate.convertAndSend(exchange,routingkey,savedActivity);
+        }
+        catch(Exception e){
+            log.error("failed to publish activity to RabbitMq: ",e);
+        }
+
         return maptoResponse(savedActivity);
     }
 
